@@ -41,42 +41,48 @@ export const TextNode = ({ id, data }) => {
           Text:
         </label>
         <div
+          style={{
+            position: 'relative',
+            width: '100%',
+            flex: 1,
+            minHeight: '100px',
+            height: 'auto',
+            padding: '12px',
+            border: '1px solid #d9d9d9',
+            borderRadius: '8px',
+            background: 'white',
+            display: 'flex',
+            flexDirection: 'column',
+          }}
+          onMouseDown={(e) => e.stopPropagation()}   // ← Add this
+          onTouchStart={(e) => e.stopPropagation()}  // ← Add this
+        >
+          <textarea
+            ref={textareaRef}
+            value={currText}
+            onChange={(e) => setCurrText(e.target.value)}
+            onMouseDown={(e) => e.stopPropagation()} // Keep this as a backup
+            onTouchStart={(e) => e.stopPropagation()} // Keep this as a backup
+            placeholder="Type text here... Use {{variableName}} to create inputs"
+            className="nodrag"  // ← Add this class
             style={{
-              position: 'relative',
               width: '100%',
-              flex: 1,                     
+              flex: 1,
               minHeight: '80px',
-              padding: '12px',
-              border: '1px solid #d9d9d9',
-              borderRadius: '8px',
-              background: 'white',
-              display: 'flex',
-              flexDirection: 'column',
+              padding: 0,
+              border: 'none',
+              background: 'transparent',
+              outline: 'none',
+              resize: 'none',
+              fontFamily: 'inherit',
+              fontSize: '14px',
+              lineHeight: '1.5',
+              wordBreak: 'break-word',
+              overflowWrap: 'anywhere',
+              whiteSpace: 'pre-wrap',
+              boxSizing: 'border-box',
             }}
-          >
-            <textarea
-              ref={textareaRef}
-              value={currText}
-              onChange={(e) => setCurrText(e.target.value)}
-              placeholder="Type text here... Use {{variableName}} to create inputs"
-              style={{
-                width: '100%',
-                flex: 1,                   
-                minHeight: '80px',           
-                padding: 0,
-                border: 'none',
-                background: 'transparent',
-                outline: 'none',
-                resize: 'none',
-                fontFamily: 'inherit',
-                fontSize: '14px',
-                lineHeight: '1.5',
-                wordBreak: 'break-word',
-                overflowWrap: 'anywhere',
-                whiteSpace: 'pre-wrap',
-                boxSizing: 'border-box',
-              }}
-            />
+          />
         </div>
       </div>
     </BaseNode>
